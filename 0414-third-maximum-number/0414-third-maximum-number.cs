@@ -1,18 +1,24 @@
 public class Solution {
     public int ThirdMax(int[] nums) {
-        var items = new PriorityQueue<int , int>();
-        var seen = new HashSet<int>();
+        long first = long.MinValue;
+        long second = long.MinValue;
+        long third = long.MinValue;
         foreach(int num in nums){
-            if(seen.Add(num)){
-                items.Enqueue(num,num);
-                if(items.Count > 3)
-                    items.Dequeue();
+            if (num == first || num == second || num == third)
+                continue;
+            if(num > first){
+                third = second;
+                second = first;
+                first = num;
+            }
+            else if(num > second){
+                third = second;
+                second = num;
+            }
+            else if(num > third){
+                third = num;
             }
         }
-        while (items.Count > 1 && items.Count < 3)
-        {
-            items.Dequeue();
-        }
-        return items.Peek();
+        return (int)(third == long.MinValue ? first : third);
     }
 }
