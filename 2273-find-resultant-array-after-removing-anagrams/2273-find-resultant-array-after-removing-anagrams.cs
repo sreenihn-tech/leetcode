@@ -18,9 +18,6 @@
             foreach(var c in s){
                 track[c - 'a']++;
             }
-            foreach(var c in track){
-                KeyBuild.Append(c).Append('#');
-            }
-            return KeyBuild.ToString();
+            return string.Join("#", track);
         }
     }
