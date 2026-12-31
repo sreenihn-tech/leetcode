@@ -1,29 +1,31 @@
 public class Solution {
     public IList<IList<string>> GroupAnagrams(string[] strs) {
-        Dictionary<string, List<string>> occurance = new();
-        IList<IList<string>> result = new List<IList<string>>();
-        for(int i=0 ; i < strs.Length; i++){
-            int[] track = new int[26];
-            for(int j=0; j < strs[i].Length ; j++){
-                track[strs[i][j]-'a']++;
+        Dictionary<string, List<string>> groups = new();
+
+        foreach (string str in strs) {
+            int[] count = new int[26];
+
+            foreach (char c in str) {
+                count[c - 'a']++;
             }
-            string key = "";
-            foreach(int n in track){
-                key+=n+"#";
+
+            StringBuilder keyBuilder = new();
+
+            foreach (int n in count) {
+                keyBuilder.Append(n).Append('#');
             }
-            if(occurance.ContainsKey(key)){
-                occurance[key].Add(strs[i]);
+
+            string key = keyBuilder.ToString();
+
+            if (!groups.ContainsKey(key)) {
+                groups[key] = new List<string>();
             }
-            else
-                occurance[key] = new List<string>(){strs[i]};
+
+            groups[key].Add(str);
         }
-        foreach(var key in occurance){
-            var ss = new List<string>();
-            foreach(var v in key.Value){
-                ss.Add(v);
-            }
-            result.Add(ss);
-        }
-        return result;
+
+        return groups.Values
+                     .Cast<IList<string>>()
+                     .ToList();
     }
 }
