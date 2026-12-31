@@ -20,7 +20,6 @@ public class Solution {
             if (!groups.ContainsKey(key)) {
                 groups[key] = new List<string>();
             }
-
             groups[key].Add(str);
         }
 
